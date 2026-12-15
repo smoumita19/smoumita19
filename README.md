@@ -27,3 +27,5 @@ Hi, I'm Moumita! 👋 I've spent about six years building backends that people t
     <img src="https://streak-stats.demolab.com?user=smoumita19&hide_border=true&ring=6d28d9&fire=6d28d9&currStreakLabel=6d28d9" alt="GitHub streak stats">
   </picture>
 </p>
+
+<p align="center"><sub>Curious how this profile animates itself? <a href="./ARCHITECTURE.md">Here’s the architecture</a>.</sub></p>

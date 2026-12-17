@@ -19,7 +19,7 @@ Hi, I'm Moumita! 👋 I've spent about six years building backends that people t
 
 ### Skills
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg"><img src="./assets/stack-light.svg" width="100%" alt="Azure OpenAI, OpenAI API, RAG, agents, Azure AI Search, Claude Code · Java, Python, SQL, TypeScript, JavaScript, C# · Spring Boot, FastAPI, Hibernate, .NET, Node.js, Angular, React · Azure, Docker, GitHub Actions, PostgreSQL, SQL Server, Cosmos DB · Entra ID SSO, RBAC, OAuth 2.0, JWT, Playwright, JUnit, Quartz"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg"><img src="./assets/stack-light.svg" width="100%" alt="Azure OpenAI, OpenAI API, RAG, agents, Claude Code · Java, Python, SQL, TypeScript, JavaScript, C# · Spring Boot, FastAPI, Hibernate, .NET, Node.js, Angular, React · AWS, Azure, Docker, GitHub Actions, PostgreSQL, SQL Server, Cosmos DB"></picture></p>
 
 <p align="center">
   <picture>

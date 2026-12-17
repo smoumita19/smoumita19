@@ -28,7 +28,7 @@ from datetime import datetime, timezone
 
 USER = "smoumita19"
 NAME = "Moumita Sen"
-ROLE = "SOFTWARE ENGINEER  ·  APPLIED AI & BACKEND  ·  BENGALURU"
+ROLE = "SOFTWARE ENGINEER  ·  APPLIED AI  ·  FULL STACK"
 STYLE = "neural"
 PALETTE = "aurora"
 
@@ -57,7 +57,6 @@ SKILLS = [
     ("languages", ["Java", "Python", "SQL", "TypeScript", "JavaScript", "C#"]),
     ("frameworks", ["Spring Boot", "FastAPI", "Hibernate", ".NET", "Node.js", "Angular", "React"]),
     ("cloud & data", ["Azure", "Docker", "GitHub Actions", "PostgreSQL", "SQL Server", "Cosmos DB"]),
-    ("auth & testing", ["Entra ID SSO", "RBAC", "OAuth 2.0", "JWT", "Playwright", "JUnit", "Quartz"]),
 ]
 
 # Two accents per palette and mode; everything else is mixed from them and the page colour.

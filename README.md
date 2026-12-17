@@ -15,6 +15,7 @@ Hi, I'm Moumita! 👋 I've spent about six years building backends that people t
 - 🌙 **After hours:** [mockio](https://github.com/smoumita19/mockio), an AI interviewer that grills you so real interviewers don't have to, and a [distributed job engine](https://github.com/smoumita19/distributed-job-engine) that taught me to love PostgreSQL row locks
 
 🎓 MSc in Computer Science from St. Xavier's College, Kolkata, and now back for a second one at Woolf · Scaler Neovarsity, because one wasn't enough.<br>
+<br>
 💬 Want the long version? [Ask my AI](https://claude.ai/artifact/KyArx9phk5NP2zQty1vdbC). It has read my resume and never gets tired of questions. Or wander around [my portfolio](https://moumita-sen-dev.vercel.app/), where you're allowed to break a live system on purpose.
 
 ### Skills

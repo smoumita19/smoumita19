@@ -1,0 +1,59 @@
+[
+  {
+    "repo": "mockio",
+    "tag": "AI interview coach",
+    "lang": "typescript",
+    "feeds": [
+      "llms",
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "chroma",
+    "tag": "recolor any website",
+    "lang": "typescript",
+    "feeds": [
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "allplat",
+    "tag": "client company site",
+    "lang": "typescript",
+    "feeds": [
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "chat-with-pdf",
+    "tag": "hybrid RAG for PDFs",
+    "lang": "python",
+    "feeds": [
+      "rag",
+      "python"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "snapshot",
+    "tag": "save pages offline",
+    "lang": "javascript",
+    "feeds": [
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "distributed-job-engine",
+    "tag": "lease-based scheduler",
+    "lang": "java",
+    "feeds": [
+      "java",
+      "spring boot"
+    ],
+    "stars": 0
+  }
+]

@@ -37,7 +37,7 @@ from datetime import date, datetime, timedelta, timezone
 
 USER = "smoumita19"
 NAME = "Moumita Sen"
-ROLE = "SOFTWARE ENGINEER  ·  APPLIED AI  ·  BACKEND"
+ROLE = "SOFTWARE ENGINEER  ·  APPLIED AI  ·  FULL STACK"
 STYLE = "neural"
 PALETTE = "aurora"
 
@@ -50,11 +50,15 @@ README = os.path.join(ROOT, "README.md")
 CARD_COUNT = 6
 FEATURE_TOPIC = "featured"           # a repo with this topic always gets a card
 HIDE_TOPIC = "hide-from-profile"     # a repo with this topic never does
-EXCLUDE = {USER}                     # repos never shown, by name
+PINNED = ["aether", "promptcut", "distributed-job-engine"]  # always get a card, in any order
+EXCLUDE = {USER, "allplat", "chat-with-pdf"}  # never shown: the cards are for the strongest engineering work
 NOT_SHOWCASE = re.compile(r"clone|exercise|practice|course|assignment|tutorial|todo|30days|questions|odin|essentials"
                           r"|solutions?|problems?|leetcode|geeksforgeek|hackerrank|bootstrap", re.I)
 # Hand-written card taglines. Repos not listed here get one cut from their GitHub description.
 TAGLINES = {
+    "aether": "voice Q&A for your notes",
+    "promptcut": "cut LLM token waste",
+    "cv-tailor": "tailor your CV per job",
     "mockio": "AI interview coach",
     "chat-with-pdf": "hybrid RAG for PDFs",
     "chroma": "recolor any website",
@@ -214,7 +218,7 @@ def score(r, now):
             + (1 if r.get("homepage") else 0)
             + (1 if len(desc) > 40 else 0)
             + (1 if (r.get("language") or "").lower() in LANG_INPUT else 0)
-            + (100 if FEATURE_TOPIC in (r.get("topics") or []) else 0))
+            + (100 if FEATURE_TOPIC in (r.get("topics") or []) or r["name"] in PINNED else 0))
 
 
 def pick_projects(repos):
@@ -224,7 +228,7 @@ def pick_projects(repos):
         topics = r.get("topics") or []
         if r["fork"] or r["archived"] or r.get("private") or r["name"] in EXCLUDE or HIDE_TOPIC in topics:
             continue
-        if FEATURE_TOPIC not in topics and (not r.get("description") or NOT_SHOWCASE.search(r["name"])):
+        if FEATURE_TOPIC not in topics and r["name"] not in PINNED and (not r.get("description") or NOT_SHOWCASE.search(r["name"])):
             continue
         pool.append(r)
     pool.sort(key=lambda r: (score(r, now), r["pushed_at"]), reverse=True)
@@ -809,7 +813,7 @@ def readme_hero(projects):
     """The README's hero: the top, six linked cards in two rows of three, and the footer."""
     slot = [f'<a href="https://github.com/{USER}/{p["repo"]}">{picture(f"hero-{i}", "33.33%", p["repo"] + ": " + p["tag"])}</a>'
             for i, p in enumerate(projects, 1)]
-    return (f'{HERO_START}\n<p align="center">{picture("hero-top", "100%", f"{NAME}, software engineer, applied AI and backend")}<br>'
+    return (f'{HERO_START}\n<p align="center">{picture("hero-top", "100%", f"{NAME}, full-stack software engineer, applied AI")}<br>'
             + "".join(slot[:3]) + "<br>" + "".join(slot[3:]) + "<br>"
             + picture("hero-footer", "100%", "latest activity") + f'</p>\n{HERO_END}')
 

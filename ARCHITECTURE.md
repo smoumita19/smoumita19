@@ -36,7 +36,7 @@ flowchart LR
 
 **Small slices.** Every slice used to carry the whole 65 KB drawing and only crop the view. Now `crop()` estimates each element's bounding box and keeps only what can show inside that slice, so a card slice is about 7 to 15 KB. The page downloads about a quarter of what it used to, and the hero appears much sooner after the text.
 
-**Projects that pick themselves.** Each run scores every public repo: how recently it was pushed counts most, then topics, stars and forks, a homepage and a real description. Forks, archived repos, repos without a description and coursework-style names (clones, exercises, solutions) are skipped. The best six become the cards, seated under the skills that feed them, and the README's card links are rewritten to match. To steer it, add the topic `featured` to a repo to force it in, or `hide-from-profile` to keep it out. Hand-written taglines live in `TAGLINES`; any other repo gets one cut from its description.
+**Projects that pick themselves.** Each run scores every public repo: how recently it was pushed counts most, then topics, stars and forks, a homepage and a real description. Forks, archived repos, repos without a description and coursework-style names (clones, exercises, solutions) are skipped. The best six become the cards, seated under the skills that feed them, and the README's card links are rewritten to match. To steer it, list repos in `PINNED` (always shown) or `EXCLUDE` (never shown) in the script, or add the topic `featured` or `hide-from-profile` to a repo on GitHub. Hand-written taglines live in `TAGLINES`; any other repo gets one cut from its description.
 
 **Live data.** The footer shows the most recently pushed repo. The stats card (total contributions, current and longest streak, and the last 52 weeks) comes from the GraphQL API using the Action's own token, so there's no slow third-party image service. If either API is unreachable, the last good version stays instead of failing the build.
 
@@ -47,6 +47,6 @@ python scripts/build_tree.py --offline                                       # r
 python scripts/build_tree.py --style tree --palette champagne --offline     # try another look
 ```
 
-- **Projects:** chosen automatically (see above). Tune `score()`, `NOT_SHOWCASE` or `EXCLUDE`, or use the `featured` and `hide-from-profile` topics on GitHub.
+- **Projects:** chosen automatically (see above). Edit `PINNED` and `EXCLUDE`, tune `score()` or `NOT_SHOWCASE`, or use the `featured` and `hide-from-profile` topics on GitHub.
 - **Look:** `STYLE` is `neural` or `tree`. `PALETTE` is `aurora`, `champagne` or `glacier`. Add a palette with two hex colours per mode.
 - **Skills card:** edit `SKILLS`.

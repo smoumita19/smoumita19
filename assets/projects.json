@@ -1,7 +1,17 @@
 [
   {
-    "repo": "mockio",
-    "tag": "AI interview coach",
+    "repo": "aether",
+    "tag": "voice Q&A for your notes",
+    "lang": "python",
+    "feeds": [
+      "llms",
+      "rag"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "cv-tailor",
+    "tag": "tailor your CV per job",
     "lang": "typescript",
     "feeds": [
       "llms",
@@ -19,29 +29,21 @@
     "stars": 0
   },
   {
-    "repo": "allplat",
-    "tag": "client company site",
+    "repo": "promptcut",
+    "tag": "cut LLM token waste",
     "lang": "typescript",
     "feeds": [
+      "llms",
       "ts / js"
     ],
     "stars": 0
   },
   {
-    "repo": "chat-with-pdf",
-    "tag": "hybrid RAG for PDFs",
-    "lang": "python",
+    "repo": "mockio",
+    "tag": "AI interview coach",
+    "lang": "typescript",
     "feeds": [
-      "rag",
-      "python"
-    ],
-    "stars": 0
-  },
-  {
-    "repo": "snapshot",
-    "tag": "save pages offline",
-    "lang": "javascript",
-    "feeds": [
+      "llms",
       "ts / js"
     ],
     "stars": 0

@@ -17,7 +17,7 @@ flowchart LR
 | Path | What it does |
 | --- | --- |
 | `scripts/build_tree.py` | Draws every SVG. Standard library only, so the Action needs no installs. |
-| `assets/` | The generated images: the hero in slices, the skills and stats cards and the link buttons. Each comes in dark and light, and all but the buttons also have a phone version (`-m`). |
+| `assets/` | The generated images: the hero in slices, the skills and stats cards and the link buttons. Each comes in dark and light, and all but the buttons also have a phone version (`-m`, both themes in one file). |
 | `.github/workflows/refresh-tree.yml` | Runs the script daily, on manual dispatch and whenever the script changes, then commits the assets if anything changed. |
 | `assets/projects.json` | The six projects picked on the last good run, reused if the API is down. |
 | `README.md` | Places the images. The script rewrites only the hero block between the `hero:start` and `hero:end` markers. |
@@ -26,7 +26,7 @@ flowchart LR
 
 **One drawing, many slices.** GitHub shows SVGs through `<img>`, so links *inside* an SVG can't be clicked. The script draws the whole hero once, then exports it in pieces with different `viewBox` crops: the top (name and network), six project cards in a 3 × 2 grid and the footer. The README wraps each card slice in its own `<a>`, so every card links to its repo, and the slices line up into one seamless picture. Cards built from similar skills share a column, and the signal for a bottom card runs on through the card above it.
 
-**Phones get their own drawing.** On a phone the README is about 360px wide, so a 900px drawing would shrink its text to 4 or 5 pixels. Every picture is therefore drawn twice: the desktop version, and a phone version (`-m`) with about 2.2 times bigger type, thicker lines, taller cards and a two-line footer. Each `<picture>` lists `(max-width: 767px)` sources first, combined with `prefers-color-scheme`, so a phone downloads only the phone version and a desktop only the desktop one.
+**Phones get their own drawing.** On a phone the README is about 360px wide, so a 900px drawing would shrink its text to 4 or 5 pixels. Every picture is therefore drawn twice: the desktop version, and a phone version (`-m`) with about 2.2 times bigger type, thicker lines, taller cards and a two-line footer. Each `<picture>` lists a `(max-width: 767px)` source first, so a phone downloads only the phone version. That source can't also mention `prefers-color-scheme`: GitHub wraps every `<picture>` in a `<themed-picture>` element that rewrites any such query to follow the GitHub theme, throwing away the width part (that once showed the phone drawing on desktop). So each phone file holds both the light and the dark drawing and picks one with a CSS media query inside the SVG.
 
 **Animation without JavaScript.** GitHub strips scripts and most CSS from SVGs it shows as images, but SMIL animation (`<animate>`, `<animateMotion>`, `<set>`) still runs. Everything moves with SMIL: the name decoding out of scrambled glyphs, the network drawing itself, and the comets of signal travelling along curved synapses. All slices share one timeline, so they stay in sync.
 

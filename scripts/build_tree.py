@@ -5,7 +5,7 @@ Two hero styles share one layout:
   tree    a circuit trace that grows from the name and branches into the projects
   neural  a neural network: skills fire through two hidden layers into the projects
 
-Writes, for each mode (dark, light), a desktop picture and a phone picture (suffix -m):
+Writes, for each mode (dark, light), a desktop picture, plus one phone picture (suffix -m) holding both modes:
   assets/hero-top-<mode>.svg        name and the network above the cards
   assets/hero-<n>-<mode>.svg        one card per project (n = 1..6, a 3 x 2 grid), each linked in the README
   assets/hero-footer-<mode>.svg     live status line
@@ -747,13 +747,27 @@ def pill_button(t, label, w=340):
             '</svg>\n')
 
 
+def both_themes(light, dark):
+    """One SVG holding the light and the dark drawing; CSS inside it shows the one the device wants.
+    Used for the phone pictures, whose <source> can't name a colour scheme (see picture())."""
+    head, rest = light.split(">", 1)
+    inner_l = rest.rsplit("</svg>", 1)[0]
+    inner_d = dark.split(">", 1)[1].rsplit("</svg>", 1)[0]
+    inner_d = re.sub(r'id="([\w-]+)"', r'id="d-\1"', inner_d).replace("url(#", "url(#d-")
+    return (f"{head}><style>.D{{display:none}}@media (prefers-color-scheme: dark){{.L{{display:none}}.D{{display:inline}}}}</style>"
+            f'<g class="L">{inner_l}</g><g class="D">{inner_d}</g></svg>\n')
+
+
 def build(style, palette, live):
-    """Return {filename: svg text}: every picture for dark and light, desktop and phone ("-m")."""
-    out = {}
+    """Return {filename: svg text}. Desktop pictures come in -dark and -light; each phone picture
+    (-m) holds both themes in one file."""
+    out, phone = {}, {}
     for mode in ("dark", "light"):
         t = theme(palette, mode)
         for mobile in (False, True):
-            L, m = layout(mobile), "-m" if mobile else ""
+            L = layout(mobile)
+            dest = phone.setdefault(mode, {}) if mobile else out
+            sfx = "" if mobile else f"-{mode}"
             body = (neural if style == "neural" else tree)(t, L, live)
             for part, box in crops(L).items():
                 if part.isdigit():
@@ -761,12 +775,14 @@ def build(style, palette, live):
                     label = f'{p["repo"]}: {p["tag"]}'
                 else:
                     label = f"{NAME} ({part})"
-                out[f"hero-{part}-{mode}{m}.svg"] = crop(body, box, label)
-            out[f"stack-{mode}{m}.svg"] = skills(t, mobile)
+                dest[f"hero-{part}{sfx}.svg"] = crop(body, box, label)
+            dest[f"stack{sfx}.svg"] = skills(t, mobile)
             if live.get("stats"):
-                out[f"stats-{mode}{m}.svg"] = stats_card(t, live["stats"], mobile)
+                dest[f"stats{sfx}.svg"] = stats_card(t, live["stats"], mobile)
         out[f"ask-{mode}.svg"] = pill_button(t, "ask my AI anything about me")
         out[f"portfolio-{mode}.svg"] = pill_button(t, "explore my portfolio ↗", 290)
+    for name in phone["light"]:
+        out[name.replace(".svg", "-m.svg")] = both_themes(phone["light"][name], phone["dark"][name])
     return out
 
 
@@ -777,10 +793,14 @@ PHONE = "(max-width: 767px)"  # GitHub's own breakpoint: below it the profile is
 
 
 def picture(name, width, alt):
-    """A <picture> that serves the phone or desktop drawing, dark or light, as the screen asks."""
+    """A <picture> that serves the phone or desktop drawing, dark or light.
+
+    GitHub wraps every <picture> in its own <themed-picture> element, which rewrites any media
+    query that mentions prefers-color-scheme so it follows the GitHub theme, and drops whatever
+    else the query said. So the phone source names only the width, and the phone file picks its
+    theme with CSS inside it."""
     a = "./assets/"
-    return (f'<picture><source media="{PHONE} and (prefers-color-scheme: dark)" srcset="{a}{name}-dark-m.svg">'
-            f'<source media="{PHONE}" srcset="{a}{name}-light-m.svg">'
+    return (f'<picture><source media="{PHONE}" srcset="{a}{name}-m.svg">'
             f'<source media="(prefers-color-scheme: dark)" srcset="{a}{name}-dark.svg">'
             f'<img src="{a}{name}-light.svg" width="{width}" alt="{esc(alt)}"></picture>')
 

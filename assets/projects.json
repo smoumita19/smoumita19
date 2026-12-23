@@ -10,6 +10,25 @@
     "stars": 0
   },
   {
+    "repo": "mockio",
+    "tag": "AI interview coach",
+    "lang": "typescript",
+    "feeds": [
+      "llms",
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
+    "repo": "snapshot",
+    "tag": "save pages offline",
+    "lang": "javascript",
+    "feeds": [
+      "ts / js"
+    ],
+    "stars": 0
+  },
+  {
     "repo": "cv-tailor",
     "tag": "tailor your CV per job",
     "lang": "typescript",
@@ -24,26 +43,6 @@
     "tag": "recolor any website",
     "lang": "typescript",
     "feeds": [
-      "ts / js"
-    ],
-    "stars": 0
-  },
-  {
-    "repo": "promptcut",
-    "tag": "cut LLM token waste",
-    "lang": "typescript",
-    "feeds": [
-      "llms",
-      "ts / js"
-    ],
-    "stars": 0
-  },
-  {
-    "repo": "mockio",
-    "tag": "AI interview coach",
-    "lang": "typescript",
-    "feeds": [
-      "llms",
       "ts / js"
     ],
     "stars": 0

@@ -1,13 +1,13 @@
 [
   {
-    "repo": "cv-tailor",
-    "tag": "tailor your CV per job",
+    "repo": "mockio",
+    "tag": "AI interview coach",
     "lang": "typescript",
     "feeds": [
       "llms",
       "ts / js"
     ],
-    "stars": 0
+    "stars": 1
   },
   {
     "repo": "chroma",
@@ -28,8 +28,8 @@
     "stars": 0
   },
   {
-    "repo": "mockio",
-    "tag": "AI interview coach",
+    "repo": "cv-tailor",
+    "tag": "tailor your CV per job",
     "lang": "typescript",
     "feeds": [
       "llms",
